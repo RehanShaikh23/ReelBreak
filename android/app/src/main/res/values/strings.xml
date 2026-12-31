@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">ReelBreak</string>
+    <string name="service_description">Shows a floating swipe count on Instagram Reels. ReelBreak checks visible control IDs, sizes and scroll events. It does not read posts or messages, capture the screen or send data anywhere.</string>
+    <string name="off">Off</string>
+    <string name="active">Active</string>
+    <string name="swipes">Reel swipes</string>
+    <string name="since_reset">Since last reset</string>
+    <string name="reset">Reset count</string>
+    <string name="get_started">Turn on the counter</string>
+    <string name="setup">Enable ReelBreak under Downloaded apps or Installed services in Android Accessibility settings.</string>
+    <string name="enable">Set up ReelBreak</string>
+    <string name="open_accessibility">Open accessibility settings</string>
+    <string name="permission_title">Allow swipe detection?</string>
+    <string name="permission_body">Android accessibility access can expose what is on your screen. ReelBreak uses it to recognize the Instagram Reels viewer and display a counter.\n\nIt checks the active app, Instagram control IDs, their size and scrolling events. It does not read messages or captions, record your screen or perform taps.\n\nOnly the count and your choice are saved on this phone. Nothing is shared. You can turn it off at any time.</string>
+    <string name="accept">I agree</string>
+    <string name="ready">Try five swipes</string>
+    <string name="ready_body">Open the Reels tab and wait for the counter. Swipe to five more Reels, then come back here to check the total.</string>
+    <string name="open_instagram">Open Instagram</string>
+    <string name="missing_instagram">Install the official Instagram app to try the counter.</string>
+    <string name="turn_off">Turn off ReelBreak</string>
+    <string name="how_it_works">How it counts</string>
+    <string name="how_body">The first Reel starts the session. Each swipe to another Reel adds one, in either direction. The counter disappears when you leave Reels.</string>
+    <string name="local_only">Saved on this phone only</string>
+    <string name="check_title">Detection check</string>
+    <string name="check_waiting">Waiting for Instagram</string>
+    <string name="check_app">Instagram opened. Reels viewer not detected yet.</string>
+    <string name="check_viewer">Reels detected. Waiting for a swipe.</string>
+    <string name="check_scroll">Reels detected. No matching page change yet.</string>
+    <string name="check_swipe">Reel swipe detected</string>
+    <string name="check_overlay">Android could not display the counter. Turn ReelBreak off and on again.</string>
+    <string name="settings_unavailable">Open Settings → Accessibility → ReelBreak on your phone.</string>
+    <plurals name="overlay_swipes">
+        <item quantity="one">%1$d swipe</item>
+        <item quantity="other">%1$d swipes</item>
+    </plurals>
+</resources>

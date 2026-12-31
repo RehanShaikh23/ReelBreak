@@ -1,0 +1,172 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_gravity="center_horizontal"
+        android:paddingHorizontal="22dp"
+        android:paddingTop="26dp"
+        android:paddingBottom="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_reelbreak" />
+
+            <TextView
+                style="@style/Heading"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_marginHorizontal="10dp"
+                android:text="@string/app_name"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/status"
+                style="@style/Body"
+                android:layout_width="wrap_content"
+                android:background="@drawable/panel"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="7dp"
+                android:text="@string/off"
+                android:textSize="14sp"
+                android:fontFamily="sans-serif-medium" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/summary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:background="@drawable/panel">
+
+            <ImageView
+                android:id="@+id/buddy"
+                android:layout_width="170dp"
+                android:layout_height="136dp"
+                android:layout_gravity="bottom|end"
+                android:contentDescription="@null"
+                android:src="@drawable/buddy" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="20dp"
+                android:paddingBottom="14dp">
+
+                <TextView
+                    style="@style/Body"
+                    android:text="@string/swipes"
+                    android:fontFamily="sans-serif-medium"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/count"
+                    style="@style/Heading"
+                    android:layout_width="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:includeFontPadding="false"
+                    android:fontFeatureSettings="tnum"
+                    android:letterSpacing="-0.05"
+                    android:textSize="60sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    style="@style/Body"
+                    android:layout_marginTop="4dp"
+                    android:textSize="14sp"
+                    android:text="@string/since_reset" />
+
+                <Button
+                    android:id="@+id/reset"
+                    style="@style/Action"
+                    android:layout_width="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:paddingHorizontal="0dp"
+                    android:textSize="14sp"
+                    android:gravity="start|center_vertical"
+                    android:text="@string/reset" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/title"
+            style="@style/Heading"
+            android:layout_marginTop="28dp"
+            android:text="@string/get_started" />
+
+        <TextView
+            android:id="@+id/instructions"
+            style="@style/Body"
+            android:layout_marginTop="8dp"
+            android:text="@string/setup" />
+
+        <Button
+            android:id="@+id/primary"
+            style="@style/Action"
+            android:layout_marginTop="18dp"
+            android:minHeight="54dp"
+            android:background="@drawable/action"
+            android:textColor="@color/ink"
+            android:text="@string/enable" />
+
+        <Button
+            android:id="@+id/disable"
+            style="@style/Action"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/muted"
+            android:visibility="gone"
+            android:text="@string/turn_off" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="24dp"
+            android:background="#30FFFFFF" />
+
+        <TextView
+            android:id="@+id/detail_title"
+            style="@style/Heading"
+            android:textSize="17sp"
+            android:text="@string/how_it_works" />
+
+        <TextView
+            android:id="@+id/detail"
+            style="@style/Body"
+            android:layout_marginTop="7dp"
+            android:text="@string/how_body" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="30dp"
+            android:layout_weight="1" />
+
+        <TextView
+            style="@style/Body"
+            android:layout_width="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:drawableStart="@drawable/ic_lock"
+            android:drawablePadding="6dp"
+            android:gravity="center_vertical"
+            android:textSize="13sp"
+            android:text="@string/local_only" />
+    </LinearLayout>
+</ScrollView>
