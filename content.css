@@ -1,0 +1,265 @@
+/* The manifest positions the host. The same sheet inside the shadow root
+   styles its controls only, leaving Instagram's buttons and dialogs alone. */
+#reelbreak-root {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  pointer-events: none;
+}
+
+:host {
+  --lime: #c2fa71;
+  color-scheme: dark;
+  color: #fff;
+  font: 14px/1.4 system-ui, sans-serif;
+  letter-spacing: normal;
+  direction: ltr;
+  text-align: left;
+}
+
+:host * { box-sizing: border-box; }
+:host button {
+  background: none;
+  color: inherit;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+  transition: color .16s, background .16s, transform .16s;
+}
+:host button:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+:host button:active { transform: scale(.97); }
+
+:host .notch {
+  --status: #61eaa2;
+  width: 156px;
+  max-width: calc(100vw - 24px);
+  background: #000000;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 22px;
+  box-shadow: 0 5px 24px #0004, 0 2px 6px #0003;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(-10px) scale(.94);
+  visibility: hidden;
+  transition: width .32s cubic-bezier(.2,.85,.25,1.12), transform .25s,
+    opacity .2s, visibility 0s linear .25s;
+}
+:host .notch.visible {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  transition-delay: 0s;
+}
+:host .notch[data-level="amber"] { --status: #ffba47; }
+:host .notch[data-level="red"] { --status: #ff5b61; }
+:host .notch[data-level="paused"] { --status: #b7b7c0; }
+:host .notch.expanded { width: 218px; }
+:host .summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  width: 100%;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 22px;
+  font-size: 13px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+:host .dot {
+  position: relative;
+  flex: 0 0 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--status);
+  transition: background .2s;
+}
+:host .dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: reelbreak-pulse 1.9s ease-out infinite;
+}
+:host [data-level="paused"] .dot {
+  border-radius: 0;
+  background: linear-gradient(90deg, var(--status) 35%, transparent 35% 65%, var(--status) 65%);
+}
+:host [data-level="paused"] .dot::after { animation: none; }
+@keyframes reelbreak-pulse {
+  0% { transform: scale(1); opacity: .45; }
+  72%, 100% { transform: scale(2.35); opacity: 0; }
+}
+:host .track {
+  flex: 1;
+  height: 4px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #35353b;
+}
+:host .fill {
+  display: block;
+  height: 100%;
+  background: var(--status);
+  transform-origin: left;
+  transition: transform .32s ease-out, background .2s;
+}
+:host .chevron {
+  width: 7px;
+  height: 7px;
+  border-right: 1.6px solid #b3b3bc;
+  border-bottom: 1.6px solid #b3b3bc;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform .25s;
+}
+:host .expanded .chevron { transform: translateY(2px) rotate(225deg); }
+:host .quick {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .25s, opacity .18s;
+  opacity: 0;
+}
+:host .expanded .quick { grid-template-rows: 1fr; opacity: 1; }
+:host .controls {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  gap: 6px;
+  padding: 0 9px;
+}
+:host .controls button {
+  flex: 1;
+  height: 33px;
+  margin-bottom: 9px;
+  border-radius: 14px;
+  background: #232326;
+  font-weight: 560;
+  font-size: 12px;
+  white-space: nowrap;
+}
+:host .controls .pause { color: var(--lime); }
+:host .controls button:hover, :host .done:hover { background: #343538; }
+
+:host .break {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(398px, 100vw - 28px);
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 18px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+  background: #121315;
+  border: 1px solid #ffffff24;
+  border-radius: 26px;
+  color: white;
+  text-align: center;
+  box-shadow: 0 24px 90px #0009;
+  scrollbar-width: thin;
+}
+:host .break[open] { animation: reelbreak-arrive .33s cubic-bezier(.2,.8,.24,1.1); }
+:host .break::backdrop {
+  pointer-events: auto;
+  background: #050609a8;
+  backdrop-filter: blur(7px);
+  animation: reelbreak-dim .22s ease-out;
+}
+@keyframes reelbreak-arrive {
+  from { opacity: 0; transform: translateY(-24px) scale(.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reelbreak-dim { from { opacity: 0; } }
+:host .brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 2px 16px;
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -.04em;
+}
+:host .logo { width: 25px; height: 25px; }
+:host .preview {
+  margin-left: auto;
+  color: #b9bac1;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+:host .player {
+  position: relative;
+  background: #060608;
+  overflow: hidden;
+  border-radius: 15px;
+}
+:host .meme {
+  display: block;
+  width: 100%;
+  aspect-ratio: auto 16 / 9;
+  max-height: clamp(110px, 100dvh - 345px, 400px);
+  object-fit: contain;
+}
+:host .break .play-clip {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  width: auto;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 18px;
+  background: #090b0df5;
+  color: var(--lime);
+  box-shadow: 0 1px 6px #0003;
+  font-size: 13px;
+}
+:host .play-clip::before {
+  content: "";
+  display: inline-block;
+  border: 5px solid transparent;
+  border-right: 0;
+  border-left: 8px solid currentColor;
+  margin-right: 7px;
+}
+:host .streak {
+  display: inline-block;
+  margin: 18px 0 0;
+  padding: 5px 11px;
+  color: var(--lime);
+  background: #c2fa7114;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+:host .caption {
+  margin: 10px 4px 21px;
+  font-size: clamp(17px, 5.5vw, 21px);
+  line-height: 1.3;
+  font-weight: 670;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+:host .break button {
+  width: 100%;
+  border-radius: 13px;
+  height: 44px;
+  font-weight: 650;
+}
+:host .proceed { background: var(--lime); color: #13160e; }
+:host .proceed:hover { background: #d3ff98; }
+:host .proceed:focus-visible { outline-color: #111; }
+:host .done { background: #25262a; margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) {
+  :host *, :host *::after, :host .break::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}

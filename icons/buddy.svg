@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 144" fill="none">
+  <defs>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".9" fill="#354628"/>
+    </pattern>
+    <path id="star" d="M0-9Q1-1 7 0Q1 1 0 9Q-1 1-7 0Q-1-1 0-9" fill="#e5ffbb"/>
+  </defs>
+  <g stroke="#10130e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Sleepy little ReelBreak buddy peering at the phone. -->
+    <path d="M49 152C44 138 46 116 49 93Q52 50 80 38C113 23 146 40 151 80C154 106 176 114 182 152Z" fill="#bcf473"/>
+    <path d="M125 45Q146 59 143 87T155 127Q128 121 122 147H181Q156 110 150 83Q146 52 125 45" fill="#98d858" stroke="none"/>
+    <path d="M130 81Q140 101 165 115L171 144H115Z" fill="url(#dots)" opacity=".35" stroke="none"/>
+    <path d="M96 33q-3-11-13-13M96 33q6-14 14-14" stroke="#bcf473" stroke-width="4"/>
+    <path d="M59 54q7-8 14-7M104 43q8-2 15 3" stroke-width="2.5"/>
+    <g transform="rotate(8 75 78)">
+      <ellipse cx="70" cy="77" rx="17" ry="22" fill="#fffef5"/>
+      <ellipse cx="105" cy="76" rx="18" ry="22" fill="#fffef5"/>
+      <path fill="#0c100b" d="M58 82c0-8 10-9 10 0s-10 9-10 0M92 81c0-8 10-9 10 0s-10 9-10 0"/>
+      <path fill="#bcf473" d="M53 76c1-29 34-28 34-2ZM87 74c3-27 35-28 36-1Z"/>
+      <path d="M56 101l8 2M111 102l9-3" stroke-width="2" stroke="#689136"/>
+    </g>
+    <path d="M78 106q5-3 10 1" stroke-width="2.5"/>
+    <g transform="rotate(-17 47 116)">
+      <rect x="26" y="77" width="40" height="72" rx="8" fill="#777883"/>
+      <rect x="22" y="77" width="39" height="72" rx="8" fill="#35363c"/>
+      <circle cx="32" cy="87" r="4" fill="#93939d" stroke-width="2"/>
+      <circle cx="42" cy="87" r="2" fill="#dadbe6" stroke="none"/>
+      <rect x="37" y="106" width="3.5" height="11" rx="1" fill="#bdf579" stroke="none"/>
+      <path d="M43 106L50 111.5 43 117Z" fill="#bdf579" stroke="none"/>
+    </g>
+    <path d="M44 145c-19-1-25-10-25-18q-1-9 10-11q10-2 10 5q0 3-5 5q8-2 9 4q1 3-4 5q7-1 5 10" fill="#bcf473"/>
+    <path d="M125 151q5-22-16-23l-26-1q-14-19-24-14q-5 3 0 11q-10-4-12 2q-1 4 5 8q-8 0-8 6q0 4 6 7" fill="#bcf473"/>
+    <path d="M108 127q12 0 16 10M130 126l4 3" stroke-width="2.6"/>
+  </g>
+  <use href="#star" x="20" y="56"/>
+  <use href="#star" x="157" y="35"/>
+  <use href="#star" transform="translate(42 31) scale(.56)"/>
+  <path d="m14 86-8-4m14-5-4-6" stroke="#c2fa71" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

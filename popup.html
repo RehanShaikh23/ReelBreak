@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ReelBreak</title>
+    <link rel="stylesheet" href="fonts/font.css">
+    <link rel="stylesheet" href="popup.css">
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="icons/reelbreak.svg" width="32" height="32" alt="">
+        <h1 class="ts-title">ReelBreak</h1>
+        <button type="button" id="tracking" role="switch" aria-checked="true" aria-label="Track Reels">
+          <span id="status">Tracking</span>
+          <span class="switch"></span>
+        </button>
+      </header>
+
+      <section class="stats" aria-labelledby="today-label">
+        <img src="icons/buddy.svg" class="buddy" alt="" width="180" height="144">
+        <h2 id="today-label">Reels today</h2>
+        <div class="total">
+          <output id="today">0</output>
+          <button type="button" id="reset" title="Reset today’s total and your current streak" aria-label="Reset counter and today’s total">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 11a9 9 0 1 1 2.7 7.5M3 4v7h7"/>
+            </svg>
+            Reset
+          </button>
+        </div>
+        <p id="next">Next break in <strong>10 Reels</strong></p>
+      </section>
+
+      <div class="interval">
+        <div class="row">
+          <label for="threshold">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="14" r="8"/>
+              <path d="M12 14l3-3M10 2h4m-2 0v4m6 2 2-2"/>
+            </svg>
+            Break every
+          </label>
+          <output for="threshold" id="interval">10 Reels</output>
+        </div>
+        <input type="range" id="threshold" min="3" max="50" step="1" value="10">
+        <div class="bounds" aria-hidden="true"><span>3</span><span>50</span></div>
+      </div>
+
+      <fieldset>
+        <legend>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 5h12M8 2v3m3 0c-1 6-4 9-9 12m3-9q2 5 6 7m1 6 5-12 5 12m-8-4h6"/>
+          </svg>
+          Meme language
+        </legend>
+        <div class="languages">
+          <label><input type="radio" name="language" value="indian"><span>Indian</span></label>
+          <label><input type="radio" name="language" value="english"><span>English</span></label>
+          <label><input type="radio" name="language" value="both" checked><span>Both</span></label>
+        </div>
+      </fieldset>
+
+      <button type="button" id="test" class="ts-button">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14 3.3a9 9 0 1 0 6.7 6.7M8.5 14a4 4 0 0 0 7 0M9 10v.5m6-.5v.5"/>
+          <path d="M19 1v6m-3-3h6"/>
+        </svg>
+        Test Meme
+      </button>
+      <p id="message" role="status" hidden></p>
+    </main>
+  </body>
+</html>
