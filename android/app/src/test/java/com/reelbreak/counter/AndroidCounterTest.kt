@@ -21,7 +21,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowAlertDialog
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36])
+@Config(sdk = [33, 36])
 class AndroidCounterTest {
     @Test fun setupRequiresConsentAndCanBeCancelled() {
         val activity = Robolectric.buildActivity(MainActivity::class.java).setup().get()

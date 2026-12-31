@@ -3,11 +3,15 @@ package com.reelbreak.counter
 import android.accessibilityservice.AccessibilityService
 import android.content.Intent
 import android.graphics.Rect
+import android.graphics.PixelFormat
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
+import android.view.WindowManager
+import android.view.WindowManager.LayoutParams
+import android.widget.Toast
 import java.lang.ref.WeakReference
 
 class ReelService : AccessibilityService() {
@@ -35,6 +39,9 @@ class ReelService : AccessibilityService() {
     private val store by lazy { CounterStore(this) }
     private val power by lazy { getSystemService(PowerManager::class.java) }
     private var overlay: SwipeOverlay? = null
+    private val memes by lazy { MemeLibrary(this) }
+    private val breakWindows by lazy { getSystemService(WindowManager::class.java) }
+    private var activeBreak: MemeBreak? = null
     private val detector = SwipeDetector()
     private val handler = Handler(Looper.getMainLooper())
     private val window = Rect()
@@ -49,10 +56,11 @@ class ReelService : AccessibilityService() {
         inspectWindow()
     }
     private val settle = Runnable {
-        if (inspectWindow() && detector.settle()) {
-            store.count++
+        if (activeBreak == null && inspectWindow() && detector.settle()) {
+            val due = store.recordSwipe()
             updateCounter()
             if (!overlayFailed) status = R.string.check_swipe
+            if (due) showBreak()
         }
     }
 
@@ -66,6 +74,7 @@ class ReelService : AccessibilityService() {
         if (status == R.string.check_waiting) status = R.string.check_app
         when (event.eventType) {
             AccessibilityEvent.TYPE_VIEW_SCROLLED, AccessibilityEvent.TYPE_VIEW_SELECTED -> {
+                if (activeBreak != null) return
                 if (viewerWindow == null && SystemClock.uptimeMillis() - lastCheck < 160L) {
                     // A long scroll through the regular feed must not scan the UI on every frame.
                     scheduleCheck(160)
@@ -128,9 +137,43 @@ class ReelService : AccessibilityService() {
     }
 
     private fun updateCounter() {
+        if (activeBreak != null) return
         val counter = overlay ?: SwipeOverlay(this).also { overlay = it }
         overlayFailed = !counter.show(store.count)
         if (overlayFailed) status = R.string.check_overlay
+    }
+
+    private fun showBreak() {
+        val screen = MemeBreak(this, memes, store.language, store.count) {
+            closeBreak()
+            if (inspectWindow()) updateCounter()
+        }
+        screen.view.setBackgroundResource(R.color.background)
+        val params = LayoutParams(
+            LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT,
+            LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+            LayoutParams.FLAG_NOT_FOCUSABLE,
+            PixelFormat.TRANSLUCENT
+        )
+        // Keep Instagram as the focused window. The existing foreground check
+        // can then close the player as soon as the viewer goes away.
+        try {
+            breakWindows.addView(screen.view, params)
+            activeBreak = screen
+            overlay?.hide()
+        } catch (error: RuntimeException) {
+            screen.dispose()
+            if (error !is WindowManager.BadTokenException && error !is SecurityException) throw error
+            status = R.string.break_failed
+            Toast.makeText(this, status, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun closeBreak() {
+        val screen = activeBreak ?: return
+        activeBreak = null
+        screen.dispose()
+        if (screen.view.parent != null) breakWindows.removeViewImmediate(screen.view)
     }
 
     private fun stopViewer() {
@@ -138,6 +181,7 @@ class ReelService : AccessibilityService() {
         handler.removeCallbacks(settle)
         scheduled = false
         viewerWindow = null
+        closeBreak()
         overlay?.hide()
     }
 

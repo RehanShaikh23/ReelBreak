@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">ReelBreak</string>
-    <string name="service_description">Shows a floating swipe count on Instagram Reels. ReelBreak checks visible control IDs, sizes and scroll events. It does not read posts or messages, capture the screen or send data anywhere.</string>
+    <string name="service_description">Counts swipes on Instagram Reels and shows optional video breaks. ReelBreak checks visible control IDs, sizes and scroll events. It does not read posts or messages, capture the screen or send data anywhere.</string>
     <string name="off">Off</string>
     <string name="active">Active</string>
     <string name="swipes">Reel swipes</string>
@@ -11,10 +11,38 @@
     <string name="enable">Set up ReelBreak</string>
     <string name="open_accessibility">Open accessibility settings</string>
     <string name="permission_title">Allow swipe detection?</string>
-    <string name="permission_body">Android accessibility access can expose what is on your screen. ReelBreak uses it to recognize the Instagram Reels viewer and display a counter.\n\nIt checks the active app, Instagram control IDs, their size and scrolling events. It does not read messages or captions, record your screen or perform taps.\n\nOnly the count and your choice are saved on this phone. Nothing is shared. You can turn it off at any time.</string>
+    <string name="permission_body">Android accessibility access can expose what is on your screen. ReelBreak uses it to recognize Instagram Reels and show a counter and optional meme breaks.\n\nIt checks the active app, Instagram control IDs, their size and scrolling events. It does not read messages or captions, record your screen or perform taps.\n\nYour count, settings, consent and played meme IDs stay on this phone. Nothing is shared. You can turn it off at any time.</string>
     <string name="accept">I agree</string>
-    <string name="ready">Try five swipes</string>
-    <string name="ready_body">Open the Reels tab and wait for the counter. Swipe to five more Reels, then come back here to check the total.</string>
+    <string name="ready">Counting Reels</string>
+    <string name="ready_body">Open the Reels tab in Instagram. Each swipe to another Reel adds one to your counter.</string>
+    <string name="breaks_enabled">Meme breaks</string>
+    <plurals name="interval">
+        <item quantity="one">Every %1$d swipe</item>
+        <item quantity="other">Every %1$d swipes</item>
+    </plurals>
+    <string name="interval_label">Swipes between memes</string>
+    <string name="language">Meme language</string>
+    <string name="indian">Indian</string>
+    <string name="english">English</string>
+    <string name="both">Both</string>
+    <string name="test_meme">Test meme</string>
+    <string name="preview">Preview</string>
+    <string name="continue_reels">Continue watching</string>
+    <string name="done">Close preview</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="replay">Replay</string>
+    <string name="mute">Mute</string>
+    <string name="unmute">Sound on</string>
+    <string name="unavailable">This video couldn’t play. Try another meme.</string>
+    <string name="another">Next meme</string>
+    <string name="no_audio">Sound is unavailable while another app has audio focus.</string>
+    <string name="loading">Loading meme…</string>
+    <string name="break_failed">Couldn’t open the meme. Try Test meme in ReelBreak.</string>
+    <plurals name="remaining">
+        <item quantity="one">Next meme in %1$d swipe</item>
+        <item quantity="other">Next meme in %1$d swipes</item>
+    </plurals>
     <string name="open_instagram">Open Instagram</string>
     <string name="missing_instagram">Install the official Instagram app to try the counter.</string>
     <string name="turn_off">Turn off ReelBreak</string>

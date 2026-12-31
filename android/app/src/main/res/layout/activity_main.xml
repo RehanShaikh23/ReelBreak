@@ -106,10 +106,64 @@
             </LinearLayout>
         </FrameLayout>
 
+        <Switch
+            android:id="@+id/breaks"
+            style="@style/Heading"
+            android:layout_marginTop="16dp"
+            android:minHeight="48dp"
+            android:gravity="center_vertical"
+            android:text="@string/breaks_enabled" />
+
+        <LinearLayout
+            android:id="@+id/interval_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/interval"
+                style="@style/Body" />
+
+            <SeekBar
+                android:id="@+id/slider"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:min="3"
+                android:max="50"
+                android:contentDescription="@string/interval_label" />
+        </LinearLayout>
+
+        <RadioGroup
+            android:id="@+id/languages"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/language"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/both"
+                style="@style/Language"
+                android:text="@string/both" />
+            <RadioButton
+                android:id="@+id/indian"
+                style="@style/Language"
+                android:text="@string/indian" />
+            <RadioButton
+                android:id="@+id/english"
+                style="@style/Language"
+                android:text="@string/english" />
+        </RadioGroup>
+
+        <Button
+            android:id="@+id/test_meme"
+            style="@style/Action"
+            android:background="@drawable/panel"
+            android:text="@string/test_meme" />
+
         <TextView
             android:id="@+id/title"
             style="@style/Heading"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="20dp"
             android:text="@string/get_started" />
 
         <TextView

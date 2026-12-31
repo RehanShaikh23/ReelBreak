@@ -2,7 +2,7 @@
 
 ## Android preview
 
-[Download the Android swipe counter](https://github.com/RehanShaikh23/ReelBreak/releases/tag/android-v0.1.0-preview.1) for Android 8.0 or newer. It shows a floating count over Instagram Reels with your permission. See the [setup and phone test guide](android/README.md). Meme playback is currently exclusive to the Chrome extension.
+[Download ReelBreak for Android](https://github.com/RehanShaikh23/ReelBreak/releases/tag/android-v0.2.0-preview.1) for Android 8.0 or newer. Count swipes in the Instagram app and take an offline video break every 3–50 swipes. Use **Test meme** to play a clip immediately. See the [setup and phone test guide](android/README.md).
 
 ## Load in Chrome
 

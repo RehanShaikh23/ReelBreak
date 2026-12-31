@@ -3,6 +3,7 @@ package com.reelbreak.counter
 import android.graphics.Rect
 import android.os.Looper
 import android.os.SystemClock
+import android.view.View
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
@@ -20,7 +21,7 @@ import org.robolectric.shadows.ShadowWindowManagerImpl
 import java.util.concurrent.TimeUnit.MILLISECONDS
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36], qualifiers = "en")
+@Config(sdk = [33, 36], qualifiers = "en")
 class ReelServiceTest {
     @Test fun overlayRequiresConsentAndViewerAndLeavesWithInstagram() {
         val controller = Robolectric.buildService(ReelService::class.java).create()
@@ -76,11 +77,38 @@ class ReelServiceTest {
         assertEquals(1, store.count)
         assertEquals("1 swipe", chip.text.toString())
 
+        // The real service must swap the chip for a dismissible break, exactly once.
+        store.interval = 3
+        fun swipeTo(page: Int) {
+            swipe.fromIndex = page
+            swipe.toIndex = page
+            swipe.eventTime = SystemClock.uptimeMillis()
+            service.onAccessibilityEvent(swipe)
+            main.idleFor(250, MILLISECONDS)
+        }
+        swipeTo(2)
+        assertEquals(2, store.count)
+        assertTrue(wm.views.single() === chip)
+        swipeTo(3)
+        val firstBreak = wm.views.single()
+        assertEquals(R.id.meme_break, firstBreak.id)
+        assertEquals("3 swipes", firstBreak.findViewById<TextView>(R.id.break_label).text.toString())
+        assertTrue(firstBreak.findViewById<TextView>(R.id.caption).text.isNotEmpty())
+        swipeTo(4)
+        assertEquals(3, store.count)
+        assertTrue(wm.views.single() === firstBreak)
+        firstBreak.findViewById<View>(R.id.close_break).performClick()
+        assertEquals("3 swipes", (wm.views.single() as TextView).text.toString())
+        swipeTo(4)
+        swipeTo(5)
+        swipeTo(6)
+        assertEquals(R.id.meme_break, wm.views.single().id)
+
         // Switching apps must remove the counter even without an event from the next app.
         root.packageName = "other.example"
         main.idleFor(400, MILLISECONDS)
         assertTrue(wm.views.isEmpty())
-        assertEquals(1, store.count)
+        assertEquals(6, store.count)
         controller.destroy()
     }
 }
